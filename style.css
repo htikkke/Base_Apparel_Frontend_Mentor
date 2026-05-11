@@ -61,16 +61,28 @@ body {
   position: relative;
   width: 100%;
 }
-.panel-3 input {
+.panel-3 .input-email {
   width: 100%;
   padding: 13px 60px 15px 25px;
   border: 1px solid hsl(0, 36%, 70%);
   border-radius: 30px;
-  outline: none;
+  outline: 0;
 }
-.panel-3 input::placeholder {
+.panel-3 .input-email::placeholder {
   color: hsla(0, 36%, 70%, 0.799);
   font-family: "Josefin Sans", sans-serif;
+}
+.input-email.error {
+  border: 2px solid hsl(0, 93%, 68%);
+}
+.input-email.valid {
+  border: 2px solid rgb(99, 255, 47);
+}
+.error-icon {
+  display: none;
+  position: absolute;
+  right: 20%;
+  top: 25%;
 }
 .input-arrow {
   position: absolute;
@@ -78,10 +90,26 @@ body {
   top: 50%;
   transform: translateY(-50%);
   background: linear-gradient(135deg, hsl(0, 80%, 86%), hsl(0, 74%, 74%));
-  padding: 13px 35px;
+  padding: 14px 38px;
   border-radius: 30px;
   cursor: pointer;
   box-shadow: 2px 15px 10px hsla(0, 80%, 86%, 0.656);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.input-arrow:hover {
+  background: hsl(0, 80%, 86%);
+  transform: translateY(-51%);
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.505);
+}
+.error-message {
+  display: none;
+  position: absolute;
+  left: 3%;
+  bottom: -25px;
+  font-size: 15px;
+  color: hsl(0, 93%, 68%);
 }
 .image-container {
   width: 100%;
@@ -111,6 +139,10 @@ body {
   }
   .black-word {
     font-size: 50px;
+  }
+  .error-icon {
+    right: 25%;
+    top: 25%;
   }
 }
 @media screen and (max-width: 600px) {
@@ -172,5 +204,9 @@ body {
   }
   .panel-3 {
     margin-top: 30px;
+  }
+  .error-icon {
+    right: 30%;
+    top: 25%;
   }
 }
